@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Приглашение на День Рождения</title>
+  <style>
+    body {
+      background-color: #470000;
+      background-image: url('photo.jpeg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    img {
+      max-width: 300px;
+      margin: 20px auto;
+    }
+    h1 {
+      font-size: 2.5em;
+    }
+    .button {
+      display: inline-block;
+      padding: 15px 25px;
+      font-size: 18px;
+      background-color: #fff;
+      color: #000;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Мне 18 🎉</h1>
+  <p>Наконец-то я могу гулять после 23:00 🙂‍↕️</p>
+  <p>Надеюсь провести этот день незабываемо — и пусть вам тоже будет комфортно ❤️</p>
+  <p><strong>День рождения: 6 августа</strong><br>Празднование: <strong>8 августа в 20:00</strong></p>
+  <p>Адрес: <strong>Толкын 24</strong></p>
+
+  <p><strong>Специальный гость:</strong> DJ Slut Sabina 😋</p>
+
+  <img src="photo.jpeg" alt="Фото" />
+
+  <p id="countdown" style="font-size: 20px; margin-top: 15px;"></p>
+
+  <p>💌 Приходите с хорошим настроением и пустыми желудками 😋<br>
+  🎶 Ожидаются танцы, смех и много воспоминаний!<br>
+  🥂 Не забудьте захватить своё настроение — всё остальное будет!</p>
+
+  <audio autoplay loop controls style="margin-top: 20px;">
+    <source src="OG_Buda_-_Serdce_75848923.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио.
+  </audio>
+
+  <br>
+  <a href="https://chat.whatsapp.com/I3GUK64tpgTLOSJuOuu4FR?mode=ac_t" class="button">Я приду 💌</a>
+
+  <script>
+    const targetDate = new Date("2025-08-08T20:00:00").getTime();
+    const countdown = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        clearInterval(countdown);
+        document.getElementById("countdown").innerHTML = "Уже началось! 🎉";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        "Осталось: " + days + "д " + hours + "ч " + minutes + "м " + seconds + "с";
+    }, 1000);
+  </script>
+</body>
+</html>
